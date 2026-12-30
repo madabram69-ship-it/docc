@@ -1,33 +1,1338 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 6 – Cytopathology | Bilingual Study & Exam Portal</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            medical: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Custom scrollbar for horizontal pill navigation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .rtl-block {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+      overflow: hidden;
+    }
+  </style>
 </head>
-<body>
- <label>Name: <br></label>
-    <input type="text" name="name" required>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
 
-    <label>Email:</label>
-    <input type="email" name="email" required>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md">
+            L6
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Cytopathology</div>
+            <div class="text-[11px] font-medium text-teal-600 dark:text-teal-400 font-arabic">علم أمراض الخلايا</div>
+          </div>
+        </a>
 
-    <label>Age:</label>
-    <input type="number" name="age">
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#explanation" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-400 transition">
+            1. Explanation <span class="font-arabic text-xs opacity-80">(الشرح)</span>
+          </a>
+          <a href="#summary" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-400 transition">
+            2. Summary <span class="font-arabic text-xs opacity-80">(الملخص)</span>
+          </a>
+          <a href="#questions" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-400 transition">
+            3. Questions <span class="font-arabic text-xs opacity-80">(الأسئلة)</span>
+          </a>
+          <a href="#essays" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-400 transition">
+            4. Essays & Key <span class="font-arabic text-xs opacity-80">(المقالي والإجابات)</span>
+          </a>
+        </nav>
 
-    <button type="submit">Submit</button>
-    <button id="myButton">Click Me</button>
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" type="button" aria-label="Toggle Dark Mode"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <!-- Sun Icon -->
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Moon Icon -->
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-<script>
-let button = document.getElementById("myButton");
+      <!-- Mobile Quick Links -->
+      <div class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-2.5">
+        <a href="#explanation" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">1. الشرح</a>
+        <a href="#summary" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">2. الملخص</a>
+        <a href="#questions" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">3. الأسئلة</a>
+        <a href="#essays" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">4. المقالي والإجابات</a>
+      </div>
+    </div>
 
-button.addEventListener("click", function() {
-    alert("Button clicked!");
-});
-</script> 
-<script>
-button.addEventListener("click", function() {
-    alert("Hi!");
-}); </script>
+    <!-- Scroll Progress Bar -->
+    <div class="w-full h-1 bg-slate-200/70 dark:bg-slate-800">
+      <div id="readingProgress" class="h-full bg-gradient-to-r from-teal-500 to-indigo-600 w-0 transition-all duration-100"></div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="absolute inset-0 bg-gradient-to-br from-teal-50/70 via-white to-indigo-50/70 dark:from-teal-950/30 dark:via-slate-900 dark:to-indigo-950/30 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 mb-4">
+          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+          Bilingual Study & Exam Prep Portal
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Lecture 6 – Cytopathology
+        </h1>
+        <p class="mt-3 text-lg sm:text-xl text-slate-600 dark:text-slate-300 rtl-block font-medium">
+          شرح مبسط ومقسم للمحاضرة بالإنجليزية والعربية، مع ملخص مركز للحفظ السريع وبنك أسئلة تفاعلي بالتصحيح الفوري.
+        </p>
+
+        <!-- Study Stats Grid -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+            <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400">12</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Parts</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+            <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">15</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">MCQs</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+            <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400">12</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">True / False</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+            <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">15</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Complete</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+            <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400">7</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Matching</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+            <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">10</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Essays</div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#explanation" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-md shadow-teal-500/20 transition">
+            Start Studying
+            <span class="font-arabic text-sm opacity-90">| ابدأ المذاكرة</span>
+          </a>
+          <a href="#questions" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold border border-slate-300 dark:border-slate-700 transition">
+            Jump to Exam Practice
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: EXPLANATION (PARTS 1–11)                       -->
+    <!-- ========================================================= -->
+    <section id="explanation" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Section 1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Explanation <span class="font-arabic text-xl font-bold text-slate-500 dark:text-slate-400 mr-2">| الشرح التفصيلي</span>
+          </h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400 rtl-block">اضغط على أي جزء للانتقال المباشر إليه</p>
+      </div>
+
+      <!-- Horizontal Pill Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sticky top-[104px] md:top-[68px] z-30 bg-slate-50/95 dark:bg-slate-950/95 py-2 backdrop-blur-sm">
+        <a href="#part-1" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 1: Definition</a>
+        <a href="#part-2" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 2: Role</a>
+        <a href="#part-3-4" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 3 & 4: Pros/Cons</a>
+        <a href="#part-5" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 5: Lab Technique</a>
+        <a href="#part-6" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 6: Sample Types</a>
+        <a href="#part-7" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 7: Collection</a>
+        <a href="#part-8" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 8: Processing</a>
+        <a href="#part-9" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 9: Fixation</a>
+        <a href="#part-10" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 10: Staining</a>
+        <a href="#part-11" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition">Part 11: FNAC</a>
+      </div>
+
+      <!-- PART 1 -->
+      <article id="part-1" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 1: Definition of Cytopathology</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">01</span>
+        </div>
+        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+          <!-- EN -->
+          <div class="p-6 space-y-3">
+            <span class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">English</span>
+            <p class="leading-relaxed">Cytopathology is the branch of pathology that studies and diagnoses diseases at the <strong>cellular level</strong>.</p>
+            <p class="leading-relaxed">It evaluates individual cells or small clusters to detect:</p>
+            <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Inflammation.</li>
+              <li>Infection.</li>
+              <li>Precancerous lesions.</li>
+              <li>Cancer.</li>
+            </ul>
+          </div>
+          <!-- AR -->
+          <div class="p-6 space-y-3 rtl-block bg-slate-50/40 dark:bg-slate-800/20">
+            <span class="text-xs font-bold text-teal-600 dark:text-teal-400">الترجمة والشرح بالعربي</span>
+            <p class="leading-relaxed">علم أمراض الخلايا هو فرع من علم الأمراض، بيهتم بدراسة وتشخيص الأمراض على <strong>مستوى الخلايا</strong>.</p>
+            <p class="leading-relaxed">يعني بدل ما نفحص نسيج كامل، بنفحص خلايا منفردة (Individual cells) أو مجموعات صغيرة من الخلايا (Small clusters)، والهدف اكتشاف:</p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Inflammation = الالتهابات.</li>
+              <li>Infection = العدوى.</li>
+              <li>Precancerous lesions = تغيرات قبل سرطانية.</li>
+              <li>Cancer = السرطان.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="mx-6 mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rtl-block">
+          <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">⭐ مهم للحفظ</div>
+          <p class="text-sm text-amber-900 dark:text-amber-200">
+            احفظ الأربع كلمات دول بالترتيب:
+            <strong dir="ltr" class="inline-block mx-1">Inflammation – Infection – Precancerous lesions – Cancer</strong>
+          </p>
+        </div>
+      </article>
+
+      <!-- PART 2 -->
+      <article id="part-2" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 2: Role of Cytopathology</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">02</span>
+        </div>
+        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+          <div class="p-6 space-y-3">
+            <span class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">English</span>
+            <ol class="list-decimal list-inside space-y-2 text-slate-700 dark:text-slate-300">
+              <li><strong>Early detection</strong> of unsuspected diseases (malignant or pre-malignant lesions).</li>
+              <li><strong>Confirmation</strong> of suspected diseases without surgical trauma.</li>
+              <li>Useful in <strong>follow-up</strong> over the course of the disease or monitoring therapy.</li>
+            </ol>
+          </div>
+          <div class="p-6 space-y-3 rtl-block bg-slate-50/40 dark:bg-slate-800/20">
+            <span class="text-xs font-bold text-teal-600 dark:text-teal-400">الترجمة</span>
+            <ol class="list-decimal list-inside space-y-2 text-slate-700 dark:text-slate-300">
+              <li>الاكتشاف المبكر للأمراض غير المتوقعة، سواء أورام خبيثة أو تغيرات ما قبل السرطان.</li>
+              <li>تأكيد الأمراض المشتبه بها دون الحاجة إلى تدخل جراحي مؤذٍ للأنسجة.</li>
+              <li>متابعة تطور المرض ومراقبة الاستجابة للعلاج.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="mx-6 mb-6 p-4 rounded-xl bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60 rtl-block">
+          <div class="text-xs font-bold text-teal-800 dark:text-teal-300 mb-1">🔑 احفظ 3 كلمات مفتاحية</div>
+          <div class="flex flex-wrap gap-2 mt-2" dir="ltr">
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-xs font-semibold text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700">Early detection</span>
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-xs font-semibold text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700">Confirmation</span>
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-xs font-semibold text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700">Follow-up</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 3 & 4 -->
+      <article id="part-3-4" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 3 & 4: Advantages vs Disadvantages</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">03–04</span>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Advantages -->
+            <div class="p-5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 space-y-3">
+              <h4 class="font-bold text-emerald-800 dark:text-emerald-300">Advantages of Cytopathology</h4>
+              <ol class="list-decimal list-inside space-y-1 text-sm text-slate-700 dark:text-slate-300">
+                <li>Rapid diagnosis – Inexpensive – Simple.</li>
+                <li>Better in evaluating infectious diseases.</li>
+                <li>No injury to tissue, allowing repeated sampling.</li>
+              </ol>
+              <div class="pt-2 border-t border-emerald-200/70 dark:border-emerald-900/50 rtl-block text-sm text-slate-700 dark:text-slate-300">
+                <strong>الترجمة:</strong> تشخيص سريع، قليل التكلفة وبسيط • أفضل في تقييم الأمراض المعدية • لا يسبب إصابة للأنسجة، وبالتالي يمكن تكرار أخذ العينات.
+              </div>
+            </div>
+
+            <!-- Disadvantages -->
+            <div class="p-5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 space-y-3">
+              <h4 class="font-bold text-rose-800 dark:text-rose-300">Disadvantages of Cytopathology</h4>
+              <ol class="list-decimal list-inside space-y-1 text-sm text-slate-700 dark:text-slate-300">
+                <li>Interpretation is based only on individual cell observation.</li>
+                <li>It is not always a final diagnosis, so it is confirmed by histopathology in most cases.</li>
+                <li>It cannot determine the size and type of lesion in some cases.</li>
+              </ol>
+              <div class="pt-2 border-t border-rose-200/70 dark:border-rose-900/50 rtl-block text-sm text-slate-700 dark:text-slate-300">
+                <strong>الترجمة:</strong> يعتمد على فحص الخلايا الفردية فقط • لا يعطي دائمًا تشخيصًا نهائيًا (يُؤكد بـ Histopathology) • أحيانًا لا يحدد حجم ونوع الإصابة.
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Advantages (المميزات)</th>
+                  <th class="px-4 py-3 font-bold">Disadvantages (العيوب)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="px-4 py-2.5">Rapid diagnosis</td><td class="px-4 py-2.5">Not always final diagnosis</td></tr>
+                <tr><td class="px-4 py-2.5">Inexpensive</td><td class="px-4 py-2.5">Limited tissue architecture</td></tr>
+                <tr><td class="px-4 py-2.5">Simple</td><td class="px-4 py-2.5">Cannot determine lesion size in some cases</td></tr>
+                <tr><td class="px-4 py-2.5">No tissue injury</td><td class="px-4 py-2.5">Cell-based observation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 5 -->
+      <article id="part-5" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 5: Routine Laboratory Technique</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">05</span>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50">
+              <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Step 1</div>
+              <div class="font-bold text-slate-900 dark:text-white mt-0.5">Specimen collection</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 font-arabic mt-1">جمع العينة</div>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/50">
+              <div class="text-xs font-bold text-teal-600 dark:text-teal-400">Step 2</div>
+              <div class="font-bold text-slate-900 dark:text-white mt-0.5">Fixation</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 font-arabic mt-1">تثبيت العينة للحفاظ على الخلايا</div>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50">
+              <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Step 3</div>
+              <div class="font-bold text-slate-900 dark:text-white mt-0.5">Processing</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 font-arabic mt-1">تجهيز ومعالجة العينة</div>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/50">
+              <div class="text-xs font-bold text-teal-600 dark:text-teal-400">Step 4</div>
+              <div class="font-bold text-slate-900 dark:text-white mt-0.5">Staining</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 font-arabic mt-1">صبغ الخلايا لتسهيل رؤيتها</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rtl-block text-sm">
+            <strong>ملاحظة:</strong> طريقة جمع العينات والتثبيت والمعالجة بتختلف حسب نوع العينة. أشهر الصبغات المستخدمة:
+            <span dir="ltr" class="font-semibold text-teal-700 dark:text-teal-400"> Papanicolaou stain (Pap stain) </span> و
+            <span dir="ltr" class="font-semibold text-indigo-700 dark:text-indigo-400"> Giemsa stain</span>.
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 6 -->
+      <article id="part-6" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 6: Types of Cytological Samples</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">06</span>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- A. Exfoliative -->
+            <div class="space-y-3">
+              <h4 class="font-bold text-teal-700 dark:text-teal-400">A. Exfoliative Cytology</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Examination of cells that are naturally shed or collected from body surfaces and fluids.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 rtl-block">فحص الخلايا التي تسقط طبيعيًا من الأسطح الداخلية للجسم أو يتم جمعها من سوائل الجسم.</p>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm">
+                  <thead class="bg-slate-100 dark:bg-slate-800">
+                    <tr><th class="px-3 py-2 text-left">Sample</th><th class="px-3 py-2 text-right font-arabic">الترجمة</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                    <tr><td class="px-3 py-1.5">Cervical smear (Pap smear)</td><td class="px-3 py-1.5 text-right font-arabic">مسحة عنق الرحم</td></tr>
+                    <tr><td class="px-3 py-1.5">Sputum</td><td class="px-3 py-1.5 text-right font-arabic">البلغم</td></tr>
+                    <tr><td class="px-3 py-1.5">Bronchoalveolar lavage</td><td class="px-3 py-1.5 text-right font-arabic">غسيل القصيبات والحويصلات الهوائية</td></tr>
+                    <tr><td class="px-3 py-1.5">Urine</td><td class="px-3 py-1.5 text-right font-arabic">البول</td></tr>
+                    <tr><td class="px-3 py-1.5">Effusion fluid</td><td class="px-3 py-1.5 text-right font-arabic">سوائل التجمعات</td></tr>
+                    <tr><td class="px-3 py-1.5">CSF</td><td class="px-3 py-1.5 text-right font-arabic">السائل النخاعي</td></tr>
+                    <tr><td class="px-3 py-1.5">Vitreous fluid</td><td class="px-3 py-1.5 text-right font-arabic">سائل العين الزجاجي</td></tr>
+                    <tr><td class="px-3 py-1.5">Joint fluid</td><td class="px-3 py-1.5 text-right font-arabic">سائل المفاصل</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- B. FNAC + Sample Collection Table -->
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/50 space-y-2">
+                <h4 class="font-bold text-indigo-700 dark:text-indigo-400">B. Fine Needle Aspiration Cytology (FNAC)</h4>
+                <p class="text-sm text-slate-700 dark:text-slate-300">Technique used to obtain cells from a lesion using a fine needle and syringe.</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 rtl-block">طريقة للحصول على خلايا من منطقة مصابة باستخدام إبرة رفيعة وسرنجة.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-xs font-semibold border border-indigo-200 dark:border-indigo-800">Thyroid (الغدة الدرقية)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-xs font-semibold border border-indigo-200 dark:border-indigo-800">Lymph node (الغدد الليمفاوية)</span>
+                </div>
+              </div>
+
+              <div>
+                <h5 class="text-sm font-bold mb-2">Important Table: Sample Collection (مناسب لأسئلة Matching)</h5>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                  <table class="w-full text-xs sm:text-sm text-left">
+                    <thead class="bg-slate-100 dark:bg-slate-800">
+                      <tr>
+                        <th class="px-3 py-2">Type</th>
+                        <th class="px-3 py-2">Example</th>
+                        <th class="px-3 py-2">Collection method</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                      <tr><td class="px-3 py-2">Exfoliative</td><td class="px-3 py-2">Cervical smear</td><td class="px-3 py-2">Spatula or cytobrush</td></tr>
+                      <tr><td class="px-3 py-2">Exfoliative</td><td class="px-3 py-2">Urine cytology</td><td class="px-3 py-2">Midstream urine</td></tr>
+                      <tr><td class="px-3 py-2">Aspiration</td><td class="px-3 py-2">FNAC (thyroid/lymph node)</td><td class="px-3 py-2">Fine needle + syringe</td></tr>
+                      <tr><td class="px-3 py-2">Fluid cytology</td><td class="px-3 py-2">Pleural or ascitic fluid</td><td class="px-3 py-2">Paracentesis</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 7 -->
+      <article id="part-7" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 7: Different Specimen Collection Methods</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">07</span>
+        </div>
+        <div class="p-6 grid md:grid-cols-2 gap-5">
+          <!-- 1. Body Fluids -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-teal-700 dark:text-teal-400">1. Body Fluids</h4>
+            <p class="text-sm">Pleural, peritoneal and pericardial fluids are obtained by inserting a wide-bore needle under local anesthesia. Abdominal washing uses saline solution (mostly for staging gynecologic malignancies).</p>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 pt-1">Processing steps:</div>
+            <ol class="list-decimal list-inside text-xs sm:text-sm space-y-0.5 text-slate-700 dark:text-slate-300">
+              <li>Evaluate gross appearance (الشكل الظاهري).</li>
+              <li>Mix the specimen (خلط العينة).</li>
+              <li>Centrifuge the specimen (الطرد المركزي).</li>
+              <li>Prepare cytology slides (تحضير الشرائح).</li>
+            </ol>
+          </div>
+
+          <!-- 2. Brushings -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-teal-700 dark:text-teal-400">2. Brushings</h4>
+            <p class="text-sm">Endoscopic brushings evaluate mucosal lesions or infections in:</p>
+            <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Bronchial tract (الجهاز التنفسي).</li>
+              <li>Gastrointestinal tract (الجهاز الهضمي).</li>
+              <li>Urinary tract (الجهاز البولي).</li>
+            </ul>
+          </div>
+
+          <!-- 3. Sputum -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-teal-700 dark:text-teal-400">3. Sputum (البلغم)</h4>
+            <ol class="list-decimal list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Early morning sputum, produced by deep cough.</li>
+              <li>Collected in a sterile container and sent immediately.</li>
+              <li>If delayed, submitted in fixative.</li>
+            </ol>
+            <div class="mt-2 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-xs font-bold text-amber-800 dark:text-amber-300">
+              احفظ: Early morning + Deep cough + Sterile container
+            </div>
+          </div>
+
+          <!-- 4. Urine -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-teal-700 dark:text-teal-400">4. Urine (البول)</h4>
+            <ol class="list-decimal list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Voided urine is preferred in male patients.</li>
+              <li>Catheterized urine is favored over voided urine in female patients.</li>
+              <li>Bladder/pelvic washings obtained during cystoscopy using saline or Ringer's solution.</li>
+            </ol>
+          </div>
+
+          <!-- 5. CSF Highlight -->
+          <div class="md:col-span-2 p-5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h4 class="font-bold text-indigo-800 dark:text-indigo-300">5. Cerebrospinal Fluid (CSF)</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Obtained by <strong>lumbar puncture</strong> (البزل القطني) into a sterile container. Most common preparation method: <strong>Cytocentrifugation</strong>.</p>
+            </div>
+            <div class="shrink-0 p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-xs shadow-sm">
+              <div class="font-bold text-indigo-600 dark:text-indigo-400">Exam Q&A:</div>
+              <div class="text-slate-600 dark:text-slate-300">Most common CSF prep method?</div>
+              <div class="font-extrabold text-slate-900 dark:text-white mt-0.5">→ Cytocentrifugation</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 8 -->
+      <article id="part-8" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 8: Processing of Cytology Samples</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">08</span>
+        </div>
+        <div class="p-6 space-y-5">
+          <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <strong class="text-teal-600 dark:text-teal-400">1. Smear preparation</strong><br/>
+              <span class="text-xs text-slate-500">Direct or centrifuged</span>
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <strong class="text-teal-600 dark:text-teal-400">2. Fixation</strong><br/>
+              <span class="text-xs text-slate-500">Wet or spray</span>
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <strong class="text-teal-600 dark:text-teal-400">3. Staining</strong><br/>
+              <span class="text-xs text-slate-500">Pap, MGG, H&E</span>
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <strong class="text-teal-600 dark:text-teal-400">4. Mounting & labeling</strong><br/>
+              <span class="text-xs text-slate-500 font-arabic">تركيب ووضع البيانات</span>
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <strong class="text-teal-600 dark:text-teal-400">5. Microscopy</strong><br/>
+              <span class="text-xs text-slate-500 font-arabic">الفحص تحت الميكروسكوب</span>
+            </li>
+          </ol>
+          <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/30 text-center text-xs sm:text-sm font-bold text-teal-800 dark:text-teal-300">
+            Collection → Smear → Fixation → Staining → Mounting → Microscopic examination
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 9 -->
+      <article id="part-9" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 9: Fixation</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">09</span>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Fixative</th>
+                  <th class="px-4 py-3 font-bold">Use</th>
+                  <th class="px-4 py-3 font-bold text-right font-arabic">الاستخدام</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="px-4 py-2.5 font-semibold">Ethyl alcohol (95%)</td><td class="px-4 py-2.5">Most commonly used fixative</td><td class="px-4 py-2.5 text-right font-arabic">أكثر مادة تثبيت شيوعًا</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">Spray fixative</td><td class="px-4 py-2.5">Alcohol + Polyethylene glycol</td><td class="px-4 py-2.5 text-right font-arabic">كحول + بولي إيثيلين جليكول</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">10% Neutral buffered formalin</td><td class="px-4 py-2.5">Cell block</td><td class="px-4 py-2.5 text-right font-arabic">يستخدم مع Cell block</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">Glutaraldehyde (2.5%)</td><td class="px-4 py-2.5">Electron microscopy</td><td class="px-4 py-2.5 text-right font-arabic">المجهر الإلكتروني</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+              <strong>Time of fixation:</strong> At least <strong>15–30 minutes</strong>. Can remain in a closed bottle/jar for a long duration if necessary.
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-sm rtl-block">
+              <strong class="text-amber-800 dark:text-amber-300">أرقام مهمة:</strong>
+              <span dir="ltr" class="inline-block font-semibold text-amber-900 dark:text-amber-200">95% Ethanol • 15–30 min • 10% Formalin • 2.5% Glutaraldehyde</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 10 -->
+      <article id="part-10" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 10: Staining Methods in Cytopathology</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">10</span>
+        </div>
+        <div class="p-6 space-y-6">
+          <!-- Overview Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr><th class="px-4 py-2.5">Stain</th><th class="px-4 py-2.5">Use</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="px-4 py-2 font-semibold">Papanicolaou (Pap)</td><td class="px-4 py-2">Routine screening stain</td></tr>
+                <tr><td class="px-4 py-2 font-semibold">May-Grünwald Giemsa (MGG)</td><td class="px-4 py-2">Air-dried smears</td></tr>
+                <tr><td class="px-4 py-2 font-semibold">Hematoxylin & Eosin (H&E)</td><td class="px-4 py-2">Cell blocks</td></tr>
+                <tr><td class="px-4 py-2 font-semibold">Special stains</td><td class="px-4 py-2">PAS, Ziehl-Neelsen, Gram</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- A. MGG -->
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="font-bold text-indigo-700 dark:text-indigo-400">A. May-Grünwald Giemsa (MGG)</h4>
+            <p class="text-sm"><strong>Uses:</strong> Air-dried blood smear or bone marrow slide. <strong>Components:</strong> Eosin Y, Methylene blue (Azure dyes), Methanol (solvent & fixative).</p>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <strong>Acidic (DNA, RNA):</strong> <span class="text-indigo-600 dark:text-indigo-400 font-bold">Blue to purple</span>
+              </div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <strong>Basic (Hemoglobin, eosinophilic granules):</strong> <span class="text-rose-600 dark:text-rose-400 font-bold">Pink to red</span>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <strong>Procedure:</strong> Air-dry film → May-Grünwald stain (<strong>3 min</strong>) → Equal volume phosphate buffer (<strong>pH 6.8</strong>) & mix (<strong>1 min</strong>) → Wash gently with buffered water → Air-dry → Examine.
+            </div>
+          </div>
+
+          <!-- B. Pap Stain -->
+          <div class="p-5 rounded-xl bg-teal-50/40 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800/60 space-y-4">
+            <h4 class="font-bold text-teal-800 dark:text-teal-300">B. Papanicolaou Stain (Pap Stain)</h4>
+            <p class="text-sm"><strong>Principle:</strong> One nuclear stain + two cytoplasmic counterstains.</p>
+            <div class="overflow-x-auto rounded-xl border border-teal-200 dark:border-teal-800/60 bg-white dark:bg-slate-900">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-teal-100/60 dark:bg-teal-900/40">
+                  <tr><th class="px-4 py-2">Dye</th><th class="px-4 py-2">Function</th><th class="px-4 py-2">Color</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr><td class="px-4 py-2 font-semibold">Hematoxylin</td><td class="px-4 py-2">Stains nuclei</td><td class="px-4 py-2 font-bold text-indigo-600 dark:text-indigo-400">Blue-purple</td></tr>
+                  <tr><td class="px-4 py-2 font-semibold">Orange G (OG-6)</td><td class="px-4 py-2">Stains keratinized cells</td><td class="px-4 py-2 font-bold text-orange-600 dark:text-orange-400">Orange</td></tr>
+                  <tr><td class="px-4 py-2 font-semibold">Eosin Azure (EA-36/EA-50)</td><td class="px-4 py-2">Stains non-keratinized cytoplasm</td><td class="px-4 py-2 font-bold text-emerald-600 dark:text-emerald-400">Green to pink</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+              <div>• <strong>Eosin Y:</strong> Mature squamous cells, nucleoli, RBCs, cilia → <span class="font-semibold text-pink-600">pink</span>.</div>
+              <div>• <strong>Light green SF:</strong> Active cells (columnar, parabasal, intermediate squamous) → <span class="font-semibold text-emerald-600">blue to green</span>.</div>
+              <div>• <strong>Harris' hematoxylin:</strong> Provides good nuclear details.</div>
+            </div>
+
+            <h5 class="font-bold text-sm pt-2">Basic Procedure for Pap Staining (11 Steps)</h5>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-100 dark:bg-slate-800">
+                  <tr><th class="px-3 py-2">#</th><th class="px-3 py-2">Procedure</th><th class="px-3 py-2">Time</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr><td class="px-3 py-1.5">1</td><td class="px-3 py-1.5">Fix in 95% Ethanol</td><td class="px-3 py-1.5 font-semibold">15 min</td></tr>
+                  <tr><td class="px-3 py-1.5">2</td><td class="px-3 py-1.5">Rinse in tap water</td><td class="px-3 py-1.5">—</td></tr>
+                  <tr><td class="px-3 py-1.5">3</td><td class="px-3 py-1.5">Harris Hematoxylin</td><td class="px-3 py-1.5 font-semibold">1–3 min</td></tr>
+                  <tr><td class="px-3 py-1.5">4</td><td class="px-3 py-1.5">Rinse in tap water / Scott's tap water</td><td class="px-3 py-1.5">—</td></tr>
+                  <tr><td class="px-3 py-1.5">5</td><td class="px-3 py-1.5">Dip in 95% Ethanol</td><td class="px-3 py-1.5">10 dips</td></tr>
+                  <tr><td class="px-3 py-1.5">6</td><td class="px-3 py-1.5">Orange G-6</td><td class="px-3 py-1.5 font-semibold">1.5 min</td></tr>
+                  <tr><td class="px-3 py-1.5">7</td><td class="px-3 py-1.5">Dip in 95% Ethanol</td><td class="px-3 py-1.5">10 dips</td></tr>
+                  <tr><td class="px-3 py-1.5">8</td><td class="px-3 py-1.5">Eosin EA-50 / EA-36 / EA-65</td><td class="px-3 py-1.5 font-semibold">2.5 min</td></tr>
+                  <tr><td class="px-3 py-1.5">9</td><td class="px-3 py-1.5">95% Ethanol</td><td class="px-3 py-1.5">10 dips, 2 changes</td></tr>
+                  <tr><td class="px-3 py-1.5">10</td><td class="px-3 py-1.5">100% Ethanol</td><td class="px-3 py-1.5 font-semibold">1 min</td></tr>
+                  <tr><td class="px-3 py-1.5">11</td><td class="px-3 py-1.5">Xylene</td><td class="px-3 py-1.5 font-semibold">2 changes, 2 min each, mount</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-teal-800 dark:text-teal-300">
+              Memory Sequence: 95% Ethanol → Water → Hematoxylin → Water → Ethanol → Orange G → Ethanol → Eosin → Ethanol → 100% Ethanol → Xylene
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART 11 -->
+      <article id="part-11" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Part 11: Fine Needle Aspiration Cytology (FNAC)</h3>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">11</span>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-2 text-sm">
+              <p>Minimally invasive technique to obtain diagnostic material from superficial, palpable lesions (<strong>Thyroid, Breast, Lymph nodes, Salivary glands, Subcutaneous/adipose tissue</strong>).</p>
+              <p class="text-slate-600 dark:text-slate-400">Goals: Determine benign vs malignant; or further studies (Microbiology, Flow cytometry, Immunohistochemistry, Molecular testing).</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+                <div class="text-xs font-bold text-teal-700 dark:text-teal-400">Slide 1 (Alcohol / Spray fixed)</div>
+                <div class="font-bold mt-1">Pap stain</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Better nuclear detail</div>
+              </div>
+              <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+                <div class="text-xs font-bold text-indigo-700 dark:text-indigo-400">Slide 2 (Air-dried)</div>
+                <div class="font-bold mt-1">Diff-Quick</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Immediate assessment of cellularity</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 text-sm">
+            <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50">
+              <h4 class="font-bold text-emerald-800 dark:text-emerald-300 mb-2">Advantages of FNAC</h4>
+              <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Quick and safe.</li>
+                <li>Outpatient procedure.</li>
+                <li>No anesthesia needed.</li>
+                <li>Early diagnosis.</li>
+                <li>Guides treatment and follow-up.</li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50">
+              <h4 class="font-bold text-rose-800 dark:text-rose-300 mb-2">Limitations of FNAC</h4>
+              <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Lack of tissue architecture.</li>
+                <li>Difficult in very fibrotic & largely cystic lesions.</li>
+                <li>Air drying artifact, bloody and thick smears.</li>
+                <li>Requires experienced cytopathologist.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: SUMMARY (PART 12)                              -->
+    <!-- ========================================================= -->
+    <section id="summary" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Section 2 – Part 12</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Final Summary <span class="font-arabic text-xl font-bold text-slate-500 dark:text-slate-400 mr-2">| ملخص الحفظ السريع</span>
+          </h2>
+        </div>
+        <div class="w-full sm:w-72">
+          <input id="summarySearch" type="text" placeholder="Filter summary table (e.g. Pap, CSF)..."
+            class="w-full px-4 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Key Numbers Flashcard Grid -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Key Numbers Flashcards (أهم الأرقام)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-teal-600 dark:text-teal-400">95%</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Ethanol fixation</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">15–30 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Fixation time</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-teal-600 dark:text-teal-400">3 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">May-Grünwald stain</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">pH 6.8</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Phosphate buffer</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-teal-600 dark:text-teal-400">15 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Pap fixation</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">1–3 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Harris Hematoxylin</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-teal-600 dark:text-teal-400">1.5 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Orange G</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">2.5 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Eosin</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-teal-600 dark:text-teal-400">1 min</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">100% Ethanol</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">2 min each</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Xylene (2 changes)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20-Row Summary Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left" id="summaryTable">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th class="px-5 py-3 font-bold w-1/3">Topic</th>
+                <th class="px-5 py-3 font-bold">Key Points</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800" id="summaryTableBody">
+              <!-- Populated cleanly via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: INTERACTIVE QUESTIONS (PART 13)                -->
+    <!-- ========================================================= -->
+    <section id="questions" class="scroll-mt-24 space-y-10">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Section 3 – Part 13</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Exam Practice <span class="font-arabic text-xl font-bold text-slate-500 dark:text-slate-400 mr-2">| بنك الأسئلة التفاعلي</span>
+        </h2>
+      </div>
+
+      <!-- A) MCQ TEST (15 Questions) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h3 class="text-xl font-bold">A) MCQ – Choose the correct answer</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">15 multiple-choice questions with instant grading.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="mcqProgress" class="px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">0/15 answered</span>
+            <span id="mcqScoreBadge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"></span>
+          </div>
+        </div>
+
+        <div id="mcqContainer" class="space-y-5"></div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="checkMcqBtn" type="button" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+            Check Answers
+          </button>
+          <button id="resetMcqBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- B) TRUE OR FALSE (12 Questions) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h3 class="text-xl font-bold">B) True or False</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Select True or False for each statement.</p>
+          </div>
+          <span id="tfScoreBadge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"></span>
+        </div>
+
+        <div id="tfContainer" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="checkTfBtn" type="button" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+            Check True/False
+          </button>
+          <button id="resetTfBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- C) COMPLETE THE FOLLOWING (15 Questions) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h3 class="text-xl font-bold">C) Complete the following</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Type your answers and reveal the exact lecture answers.</p>
+          </div>
+        </div>
+
+        <div id="completeContainer" class="grid md:grid-cols-2 gap-4"></div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="checkCompleteBtn" type="button" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+            Show Answers / Check
+          </button>
+          <button id="resetCompleteBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- D) MATCHING (7 Items) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h3 class="text-xl font-bold">D) Matching <span class="font-arabic text-base font-semibold text-slate-500">| وصل</span></h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Match each item with its correct use.</p>
+          </div>
+          <span id="matchScoreBadge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"></span>
+        </div>
+
+        <div id="matchContainer" class="space-y-3"></div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="checkMatchBtn" type="button" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+            Check Matching
+          </button>
+          <button id="resetMatchBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: SHORT ESSAYS & MASTER ANSWER KEY               -->
+    <!-- ========================================================= -->
+    <section id="essays" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Section 4</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Short Essay Questions <span class="font-arabic text-xl font-bold text-slate-500 dark:text-slate-400 mr-2">| الأسئلة المقالية</span>
+          </h2>
+        </div>
+        <button id="toggleAllEssaysBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+          Show All Answers
+        </button>
+      </div>
+
+      <div id="essayContainer" class="space-y-3"></div>
+
+      <!-- Master Answer Key -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold">Master Answer Key <span class="font-arabic text-base text-slate-500">| نموذج الإجابات الكامل</span></h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Quick reference for MCQ, True/False, Complete, and Matching.</p>
+          </div>
+          <button id="toggleMasterKeyBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-teal-600 hover:opacity-90 text-white text-xs font-semibold transition">
+            Show Answer Key
+          </button>
+        </div>
+
+        <div id="masterKeyPanel" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800 grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-bold text-teal-700 dark:text-teal-400 mb-2">A) MCQ Key</div>
+            <p class="leading-relaxed">1:B, 2:D, 3:C, 4:B, 5:B, 6:C, 7:C, 8:B, 9:C, 10:B, 11:C, 12:B, 13:B, 14:B, 15:C</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-bold text-teal-700 dark:text-teal-400 mb-2">B) True / False Key</div>
+            <p class="leading-relaxed">1:F, 2:T, 3:F, 4:T, 5:T, 6:T, 7:T, 8:F, 9:T, 10:F, 11:T, 12:F</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-bold text-teal-700 dark:text-teal-400 mb-2">C) Complete Key</div>
+            <p class="leading-relaxed">1: cellular • 2: Exfoliative / FNAC • 3: Ethyl alcohol (95%) • 4: 15 to 30 • 5: Cytocentrifugation • 6: air-dried • 7: blue-purple • 8: keratinized • 9: non-keratinized • 10: fine / syringe • 11: pass • 12: Diff-Quick • 13: nuclear • 14: 2.5 • 15: cell blocks</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-bold text-teal-700 dark:text-teal-400 mb-2">D) Matching Key</div>
+            <p class="leading-relaxed">1: Stains nuclei blue-purple • 2: Stains keratinized cells orange • 3: Air-dried smears • 4: Cell blocks • 5: Electron microscopy • 6: CSF specimen preparation • 7: Immediate assessment of cellularity (FNAC air-dried slide)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-1">
+      <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Lecture 6 – Cytopathology Interactive Study Portal</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 font-arabic">بالتوفيق في الامتحان!</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // =========================================================
+    // 1. DARK MODE TOGGLE & SCROLL PROGRESS
+    // =========================================================
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('readingProgress').style.width = `${progress}%`;
+    });
+
+    // =========================================================
+    // 2. SUMMARY TABLE DATA & LIVE SEARCH FILTER
+    // =========================================================
+    const summaryData = [
+      ['Cytopathology', 'Study of diseases at cellular level'],
+      ['Detection', 'Inflammation, Infection, Precancerous lesions, Cancer'],
+      ['Role', 'Early detection, Confirmation, Follow-up'],
+      ['Advantages', 'Rapid, Inexpensive, Simple, No tissue injury'],
+      ['Disadvantages', 'Cell observation only, Not always final, Cannot determine lesion size in some cases'],
+      ['Sample types', 'Exfoliative and FNAC'],
+      ['Sputum', 'Early morning, deep cough, sterile container'],
+      ['CSF', 'Lumbar puncture, Cytocentrifugation'],
+      ['Fixative', '95% Ethyl alcohol'],
+      ['Fixation time', '15–30 minutes'],
+      ['MGG', 'Air-dried smears'],
+      ['H&E', 'Cell blocks'],
+      ['Pap', 'Routine screening stain'],
+      ['Hematoxylin', 'Nucleus blue-purple'],
+      ['Orange G', 'Keratinized cells orange'],
+      ['Eosin Azure', 'Cytoplasm green to pink'],
+      ['FNAC', 'Fine needle + syringe'],
+      ['FNAC slides', 'Pap + Diff-Quick'],
+      ['FNAC advantage', 'Better nuclear detail with Pap'],
+      ['FNAC limitation', 'Lack of tissue architecture']
+    ];
+
+    const summaryBody = document.getElementById('summaryTableBody');
+    function renderSummary(rows) {
+      summaryBody.innerHTML = rows.map(([topic, key]) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <td class="px-5 py-2.5 font-semibold text-slate-900 dark:text-white">${topic}</td>
+          <td class="px-5 py-2.5 text-slate-700 dark:text-slate-300">${key}</td>
+        </tr>
+      `).join('');
+    }
+    renderSummary(summaryData);
+
+    document.getElementById('summarySearch').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = summaryData.filter(([t, k]) =>
+        t.toLowerCase().includes(q) || k.toLowerCase().includes(q)
+      );
+      renderSummary(filtered);
+    });
+
+    // =========================================================
+    // 3. A) MCQ TEST (15 Questions)
+    // =========================================================
+    const mcqData = [
+      { q: 'Cytopathology studies diseases at the:', o: { A: 'Tissue level', B: 'Cellular level', C: 'Organ level', D: 'System level' }, a: 'B' },
+      { q: 'Which of the following can be detected by cytopathology?', o: { A: 'Inflammation', B: 'Infection', C: 'Cancer', D: 'All of the above' }, a: 'D' },
+      { q: 'The most commonly used fixative in cytology is:', o: { A: 'Formalin 10%', B: 'Glutaraldehyde', C: 'Ethyl alcohol 95%', D: 'Methanol' }, a: 'C' },
+      { q: 'The most common method for preparation of CSF specimens is:', o: { A: 'Centrifugation', B: 'Cytocentrifugation', C: 'Filtration', D: 'Decantation' }, a: 'B' },
+      { q: 'MGG stain is mainly used for:', o: { A: 'Wet smears', B: 'Air-dried smears', C: 'Cell blocks', D: 'Tissue sections' }, a: 'B' },
+      { q: 'Which stain is used for routine screening?', o: { A: 'H&E', B: 'Gram stain', C: 'Papanicolaou stain', D: 'PAS' }, a: 'C' },
+      { q: 'Hematoxylin stains the nucleus:', o: { A: 'Orange', B: 'Pink', C: 'Blue-purple', D: 'Green' }, a: 'C' },
+      { q: 'Orange G stains:', o: { A: 'Nuclei', B: 'Keratinized cells', C: 'RBCs', D: 'Bacteria' }, a: 'B' },
+      { q: 'The fixation time in cytology is at least:', o: { A: '1–5 minutes', B: '5–10 minutes', C: '15–30 minutes', D: '60 minutes' }, a: 'C' },
+      { q: 'FNAC uses:', o: { A: 'Wide needle', B: 'Fine needle and syringe', C: 'Surgical blade', D: 'Brush only' }, a: 'B' },
+      { q: 'Two slides are prepared from each FNAC pass. The air-dried slide is stained with:', o: { A: 'Pap stain', B: 'H&E', C: 'Diff-Quick', D: 'PAS' }, a: 'C' },
+      { q: 'Pap stain provides better:', o: { A: 'Cellularity assessment', B: 'Nuclear detail', C: 'Tissue architecture', D: 'Bacterial growth' }, a: 'B' },
+      { q: 'Which fixative is used for cell block?', o: { A: '95% Ethanol', B: '10% neutral buffered formalin', C: 'Glutaraldehyde 2.5%', D: 'Xylene' }, a: 'B' },
+      { q: 'Which stain is used for cell blocks?', o: { A: 'MGG', B: 'H&E', C: 'Diff-Quick', D: 'Orange G only' }, a: 'B' },
+      { q: 'One limitation of FNAC is:', o: { A: 'Early diagnosis', B: 'No anesthesia needed', C: 'Lack of tissue architecture', D: 'Outpatient procedure' }, a: 'C' }
+    ];
+
+    const mcqContainer = document.getElementById('mcqContainer');
+    const mcqProgress = document.getElementById('mcqProgress');
+    const mcqScoreBadge = document.getElementById('mcqScoreBadge');
+
+    function renderMcq() {
+      mcqContainer.innerHTML = mcqData.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/30" id="mcq-card-${idx}">
+          <div class="font-semibold text-sm sm:text-base mb-3">${idx + 1}. ${item.q}</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${Object.entries(item.o).map(([key, val]) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer hover:border-teal-400 transition text-sm" id="mcq-opt-${idx}-${key}">
+                <input type="radio" name="mcq-${idx}" value="${key}" class="accent-teal-600" onchange="updateMcqProgress()" />
+                <span class="font-bold text-slate-500">${key}.</span>
+                <span>${val}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateMcqProgress();
+      mcqScoreBadge.classList.add('hidden');
+    }
+
+    window.updateMcqProgress = function () {
+      let answered = 0;
+      mcqData.forEach((_, idx) => {
+        if (document.querySelector(`input[name="mcq-${idx}"]:checked`)) answered++;
+      });
+      mcqProgress.textContent = `${answered}/15 answered`;
+    };
+
+    document.getElementById('checkMcqBtn').addEventListener('click', () => {
+      let score = 0;
+      mcqData.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mcq-${idx}"]:checked`);
+        ['A', 'B', 'C', 'D'].forEach(k => {
+          const el = document.getElementById(`mcq-opt-${idx}-${k}`);
+          el.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40', 'border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+        });
+        const correctEl = document.getElementById(`mcq-opt-${idx}-${item.a}`);
+        correctEl.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+        if (selected) {
+          if (selected.value === item.a) {
+            score++;
+          } else {
+            const wrongEl = document.getElementById(`mcq-opt-${idx}-${selected.value}`);
+            wrongEl.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+          }
+        }
+      });
+      mcqScoreBadge.textContent = `Score: ${score} / 15`;
+      mcqScoreBadge.classList.remove('hidden');
+    });
+
+    document.getElementById('resetMcqBtn').addEventListener('click', renderMcq);
+    renderMcq();
+
+    // =========================================================
+    // 4. B) TRUE OR FALSE (12 Questions)
+    // =========================================================
+    const tfData = [
+      { q: 'Cytopathology studies diseases at the tissue level.', a: 'F' },
+      { q: 'Cytopathology can detect precancerous lesions.', a: 'T' },
+      { q: 'Cytopathology is always a final diagnosis.', a: 'F' },
+      { q: 'Cytopathology allows repeated sampling.', a: 'T' },
+      { q: 'Ethyl alcohol 95% is the most commonly used fixative.', a: 'T' },
+      { q: 'CSF is obtained by lumbar puncture.', a: 'T' },
+      { q: 'MGG is used for air-dried smears.', a: 'T' },
+      { q: 'Hematoxylin stains the cytoplasm orange.', a: 'F' },
+      { q: 'Orange G stains keratinized cells.', a: 'T' },
+      { q: 'FNAC requires general anesthesia.', a: 'F' },
+      { q: 'Pap stain provides better nuclear detail than Diff-Quick.', a: 'T' },
+      { q: 'FNAC provides complete tissue architecture.', a: 'F' }
+    ];
+
+    const tfContainer = document.getElementById('tfContainer');
+    const tfScoreBadge = document.getElementById('tfScoreBadge');
+
+    function renderTf() {
+      tfContainer.innerHTML = tfData.map((item, idx) => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="tf-row-${idx}">
+          <div class="text-sm font-medium">${idx + 1}. ${item.q}</div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+              <input type="radio" name="tf-${idx}" value="T" class="accent-teal-600" /> True
+            </label>
+            <label class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+              <input type="radio" name="tf-${idx}" value="F" class="accent-teal-600" /> False
+            </label>
+            <span id="tf-fb-${idx}" class="text-xs font-bold w-16 text-right"></span>
+          </div>
+        </div>
+      `).join('');
+      tfScoreBadge.classList.add('hidden');
+    }
+
+    document.getElementById('checkTfBtn').addEventListener('click', () => {
+      let score = 0;
+      tfData.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="tf-${idx}"]:checked`);
+        const fb = document.getElementById(`tf-fb-${idx}`);
+        if (sel && sel.value === item.a) {
+          score++;
+          fb.textContent = '✓ Right';
+          fb.className = 'text-xs font-bold w-16 text-right text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = `✗ (${item.a === 'T' ? 'True' : 'False'})`;
+          fb.className = 'text-xs font-bold w-16 text-right text-rose-600 dark:text-rose-400';
+        }
+      });
+      tfScoreBadge.textContent = `Score: ${score} / 12`;
+      tfScoreBadge.classList.remove('hidden');
+    });
+
+    document.getElementById('resetTfBtn').addEventListener('click', renderTf);
+    renderTf();
+
+    // =========================================================
+    // 5. C) COMPLETE THE FOLLOWING (15 Questions)
+    // =========================================================
+    const completeData = [
+      { q: 'Cytopathology is the branch of pathology that studies diseases at the .......... level.', a: 'cellular' },
+      { q: 'The two main types of cytological samples are .......... and ..........', a: 'Exfoliative / FNAC' },
+      { q: 'The most commonly used fixative in cytology is .......... (..........%).', a: 'Ethyl alcohol (95%)' },
+      { q: 'The fixation time is at least .......... to .......... minutes.', a: '15 to 30' },
+      { q: 'The most common method for preparation of CSF is ..........', a: 'Cytocentrifugation' },
+      { q: 'MGG is used for .......... smears.', a: 'air-dried' },
+      { q: 'Hematoxylin stains the nucleus .......... .', a: 'blue-purple' },
+      { q: 'Orange G stains .......... cells.', a: 'keratinized' },
+      { q: 'Eosin Azure stains .......... cytoplasm.', a: 'non-keratinized' },
+      { q: 'FNAC uses a .......... needle and ..........', a: 'fine / syringe' },
+      { q: 'Two slides are prepared from each FNAC .......... .', a: 'pass' },
+      { q: 'The air-dried FNAC slide is stained with ..........', a: 'Diff-Quick' },
+      { q: 'Pap stain provides better .......... detail.', a: 'nuclear' },
+      { q: 'Glutaraldehyde ..........% is used for electron microscopy.', a: '2.5' },
+      { q: 'H&E stain is used for ..........', a: 'cell blocks' }
+    ];
+
+    const completeContainer = document.getElementById('completeContainer');
+    function renderComplete() {
+      completeContainer.innerHTML = completeData.map((item, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/30 space-y-2">
+          <div class="text-sm font-medium">${idx + 1}. ${item.q}</div>
+          <input type="text" id="comp-input-${idx}" placeholder="Type answer..."
+            class="w-full px-3 py-1.5 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-teal-500" />
+          <div id="comp-ans-${idx}" class="hidden text-xs font-bold text-teal-700 dark:text-teal-400">
+            Answer: ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('checkCompleteBtn').addEventListener('click', () => {
+      completeData.forEach((_, idx) => {
+        document.getElementById(`comp-ans-${idx}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('resetCompleteBtn').addEventListener('click', renderComplete);
+    renderComplete();
+
+    // =========================================================
+    // 6. D) MATCHING (7 Items)
+    // =========================================================
+    const matchOptions = [
+      'Stains nuclei blue-purple',
+      'Stains keratinized cells orange',
+      'Air-dried smears',
+      'Cell blocks',
+      'Electron microscopy',
+      'CSF specimen preparation',
+      'Immediate assessment of cellularity (FNAC air-dried slide)'
+    ];
+    const matchData = [
+      { term: 'Hematoxylin', a: 'Stains nuclei blue-purple' },
+      { term: 'Orange G', a: 'Stains keratinized cells orange' },
+      { term: 'MGG', a: 'Air-dried smears' },
+      { term: 'H&E', a: 'Cell blocks' },
+      { term: 'Glutaraldehyde', a: 'Electron microscopy' },
+      { term: 'Cytocentrifugation', a: 'CSF specimen preparation' },
+      { term: 'Diff-Quick', a: 'Immediate assessment of cellularity (FNAC air-dried slide)' }
+    ];
+
+    const matchContainer = document.getElementById('matchContainer');
+    const matchScoreBadge = document.getElementById('matchScoreBadge');
+
+    function renderMatch() {
+      const shuffled = [...matchOptions].sort(() => Math.random() - 0.5);
+      matchContainer.innerHTML = matchData.map((item, idx) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/30">
+          <div class="font-bold text-sm">${idx + 1}. ${item.term}</div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <select id="match-sel-${idx}" class="w-full sm:w-80 px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none">
+              <option value="">Choose the match...</option>
+              ${shuffled.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+            <span id="match-fb-${idx}" class="text-xs font-bold w-6 text-center"></span>
+          </div>
+        </div>
+      `).join('');
+      matchScoreBadge.classList.add('hidden');
+    }
+
+    document.getElementById('checkMatchBtn').addEventListener('click', () => {
+      let score = 0;
+      matchData.forEach((item, idx) => {
+        const sel = document.getElementById(`match-sel-${idx}`).value;
+        const fb = document.getElementById(`match-fb-${idx}`);
+        if (sel === item.a) {
+          score++;
+          fb.textContent = '✓';
+          fb.className = 'text-sm font-bold w-6 text-center text-emerald-600';
+        } else {
+          fb.textContent = '✗';
+          fb.className = 'text-sm font-bold w-6 text-center text-rose-600';
+        }
+      });
+      matchScoreBadge.textContent = `Score: ${score} / 7`;
+      matchScoreBadge.classList.remove('hidden');
+    });
+
+    document.getElementById('resetMatchBtn').addEventListener('click', renderMatch);
+    renderMatch();
+
+    // =========================================================
+    // 7. SHORT ESSAY ACCORDIONS (10 Questions)
+    // =========================================================
+    const essayData = [
+      { q: 'Define cytopathology.', a: 'Cytopathology is the branch of pathology that studies and diagnoses diseases at the cellular level. It evaluates individual cells or small clusters to detect inflammation, infection, precancerous lesions, and cancer.' },
+      { q: 'Discuss the advantages and disadvantages of cytopathology.', a: 'Advantages: Rapid diagnosis, inexpensive, simple, better in evaluating infectious diseases, no injury to tissue allowing repeated sampling. Disadvantages: Based only on individual cell observation, not always a final diagnosis (confirmed by histopathology), cannot determine size/type of lesion in some cases.' },
+      { q: 'Mention the types of cytological samples.', a: 'Two main types: 1) Exfoliative cytology (cervical smear, sputum, bronchoalveolar lavage, urine, effusion fluid, CSF, vitreous fluid, joint fluid). 2) Fine Needle Aspiration Cytology (FNAC) (e.g. thyroid, lymph node).' },
+      { q: 'Discuss the different fixatives used in cytology.', a: '1) Ethyl alcohol 95% (most common), 2) Spray fixative (alcohol + polyethylene glycol), 3) 10% neutral buffered formalin (cell block), 4) Glutaraldehyde 2.5% (electron microscopy). Fixation time: at least 15–30 minutes.' },
+      { q: 'Mention the staining methods in cytopathology.', a: '1) Papanicolaou (Pap) for routine screening, 2) May-Grünwald Giemsa (MGG) for air-dried smears, 3) Hematoxylin & Eosin (H&E) for cell blocks, 4) Special stains (PAS, Ziehl-Neelsen, Gram).' },
+      { q: 'Explain the principle of Pap stain.', a: 'Uses one nuclear stain (Hematoxylin → stains nuclei blue-purple) and two cytoplasmic counterstains: Orange G (OG-6) → stains keratinized cells orange, and Eosin Azure (EA-36/EA-50) → stains non-keratinized cytoplasm green to pink.' },
+      { q: 'Write the basic procedure of Pap staining.', a: '95% Ethanol (15 min) → Tap water → Harris Hematoxylin (1–3 min) → Tap water/Scott’s tap water → 95% Ethanol (10 dips) → Orange G-6 (1.5 min) → 95% Ethanol (10 dips) → Eosin EA-50/36/65 (2.5 min) → 95% Ethanol (10 dips, 2 changes) → 100% Ethanol (1 min) → Xylene (2 changes, 2 min each, mount).' },
+      { q: 'Discuss the advantages and limitations of FNAC.', a: 'Advantages: Quick and safe, outpatient procedure, no anesthesia needed, early diagnosis, guides treatment and follow-up. Limitations: Lack of tissue architecture, difficult in very fibrotic or largely cystic lesions, air drying artifact / bloody / thick smears, requires experienced cytopathologist.' },
+      { q: 'What are the two slides prepared from each FNAC pass?', a: 'Slide 1: Immediately alcohol/spray fixed, stained with Pap stain (provides better nuclear detail). Slide 2: Air-dried, stained with Diff-Quick (immediate assessment of cellularity).' },
+      { q: 'Mention the steps of processing cytology samples.', a: '1) Smear preparation (direct or centrifuged), 2) Fixation (wet or spray), 3) Staining (Pap, MGG, H&E), 4) Mounting and labeling, 5) Microscopic examination.' }
+    ];
+
+    const essayContainer = document.getElementById('essayContainer');
+    let allExpanded = false;
+
+    essayContainer.innerHTML = essayData.map((item, idx) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <button type="button" onclick="toggleEssay(${idx})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <span class="font-bold text-sm sm:text-base">${idx + 1}. ${item.q}</span>
+          <span id="essay-icon-${idx}" class="text-teal-600 dark:text-teal-400 font-bold text-lg ml-3 shrink-0">+</span>
+        </button>
+        <div id="essay-body-${idx}" class="accordion-content hidden px-5 pb-4 pt-1 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+          ${item.a}
+        </div>
+      </div>
+    `).join('');
+
+    window.toggleEssay = function (idx) {
+      const body = document.getElementById(`essay-body-${idx}`);
+      const icon = document.getElementById(`essay-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+    };
+
+    document.getElementById('toggleAllEssaysBtn').addEventListener('click', (e) => {
+      allExpanded = !allExpanded;
+      essayData.forEach((_, idx) => {
+        const body = document.getElementById(`essay-body-${idx}`);
+        const icon = document.getElementById(`essay-icon-${idx}`);
+        body.classList.toggle('hidden', !allExpanded);
+        icon.textContent = allExpanded ? '−' : '+';
+      });
+      e.target.textContent = allExpanded ? 'Collapse All Answers' : 'Show All Answers';
+    });
+
+    document.getElementById('toggleMasterKeyBtn').addEventListener('click', (e) => {
+      const panel = document.getElementById('masterKeyPanel');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      e.target.textContent = isHidden ? 'Hide Answer Key' : 'Show Answer Key';
+    });
+  </script>
 </body>
 </html>
